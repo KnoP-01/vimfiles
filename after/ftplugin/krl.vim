@@ -25,6 +25,18 @@ if exists('g:loaded_switch')
   let b:switch_custom_definitions =
         \ [
         \   {
+        \     '\C\<ON\>'  : 'OFF',
+        \     '\C\<OFF\>' : 'ON',
+        \   },
+        \   {
+        \     '\C\<On\>'  : 'Off',
+        \     '\C\<Off\>' : 'On',
+        \   },
+        \   {
+        \     '\c\<on\>'  : 'off',
+        \     '\c\<off\>' : 'on',
+        \   },
+        \   {
         \     '\C\<AUF\>'  : 'ZU',
         \     '\C\<ZU\>' : 'AUF',
         \   },

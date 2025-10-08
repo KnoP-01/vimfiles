@@ -91,6 +91,7 @@ call plug#begin('~/.vim/plugged') " {{{
   " fenster anordnen
   Plug 'andymass/vim-tradewinds'
   let g:tradewinds_no_maps = 1 " see <plug>(tradewinds-...
+
   " ersatz fuer matchit
   Plug 'andymass/vim-matchup'
   let g:matchup_matchparen_enabled          = 0         " dislable on startup
@@ -149,6 +150,7 @@ command! MyPlugInstall  :set statusline=%F%m%r%h%w shell=cmd.exe shellcmdflag=/c
 command! MyPlugClean    :set statusline=%F%m%r%h%w shell=cmd.exe shellcmdflag=/c noshellslash guioptions-=! <bar> noau PlugClean
 " don't forget PlugClean
 " }}}
+
 " Syntax And Filetype: " {{{
 syntax off                          " undo what plug#end() did to syntax
 filetype plugin indent off          " undo what plug#end() did to filetype
@@ -213,7 +215,7 @@ set backup            " write a backup.file~
 " set directory-=.      " redirect .swp files to C:\Users\<user>\AppData\Local\Temp
 
 if has("win32")
-  set shell=c:/apps/gitforwin/bin/bash.exe " use git for windows bash
+  set shell=c:/apps/Git/bin/bash.exe " use git for windows bash
   set shellcmdflag=-c
   set shellredir=>%s\ 2>&1
   set shellslash
@@ -241,6 +243,8 @@ set nrformats-=octal  " don't use octal in case of leading 0
 
 set scrolloff=2       " scroll offset at top or bottom
 set sidescrolloff=8   " scroll offset at left or right
+set smoothscroll      " scroll more smooth if wrap is set
+set scrollfocus       " window under mouse is scrolled
 
 set history=50        " keep 50 lines of command line history
 
@@ -474,6 +478,12 @@ endif
 command! -range Uniq <line1>,<line2>s/\v^(.*)\n\zs(\1\n)+//
 
 " Mappings:
+" Mouse Wheel: {{{
+nnoremap <ScrollWheelUp>      5<C-Y>
+nnoremap <ScrollWheelDown>    5<C-E>
+nnoremap <S-ScrollWheelUp>    <C-Y>
+nnoremap <S-ScrollWheelDown>  <C-E>
+" }}}
 " F Key Mappings: {{{
 " get rid of trailing white spaces and tabs; use two spaces instead of tab
 nnoremap <F5> :silent! %s/\s\+$//<CR>:silent! %s/\t/  /g<CR>``
