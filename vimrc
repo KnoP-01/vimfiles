@@ -716,6 +716,9 @@ nnoremap <silent> <c-^> :let b:vimrcsaveview = winsaveview()
       \<bar>   call winrestview(get(b:, 'vimrcsaveview'))
       \<bar> endif<CR>
 
+" Replace current word with file name without extension
+nnoremap <leader>F ciw<C-R>%<C-w><C-w><esc>b
+
 " }}}
 
 " My Plugin Settings:
@@ -807,13 +810,16 @@ let g:krlAutoComment=0
 " let g:krlListUsageKeyMap=1
 " let g:krlAutoFormKeyMap=1
 " let g:krlCompleteStd = 0
-" let g:krlCompleteCustom = [
-"       \'R1/Program/sonstiges/acol.src', 
-"       \'R1/System/bas.src', 
-"       \'R1/Graeff TP/global_var.dat', 
-"       \'R1/Graeff TP/mymessage.src', 
-"       \'R1/Graeff TP/mymessage.dat', 
-"       \'R1/Graeff TP/global_fct.src']
+let g:krlCompleteCustom = [
+      \'R1/Program/Libs/ACol/acol.src',
+      \'R1/Program/Libs/ACol/acol.dat',
+      \'R1/Program/Libs/ACol/area.src',
+      \'R1/Program/Libs/ACol/area.dat',
+      \'R1/Program/Libs/GraeffGlobal.dat',
+      \'R1/Program/Libs/GraeffGlobal.dat',
+      \'R1/Program/Libs/*.*',
+      \'R1/System/bas.src'
+      \]
 let g:krlPathToBodyFiles='~/.vim/_krl_resources/'
 " let g:krlAutoFormUpperCase=1
 " let g:krlGroupName=0
@@ -828,6 +834,12 @@ let g:krlFoldLevel=2
 " let g:krlNoIndent=0
 " let g:krlNoSpaceIndent=0
 " let g:krlSpaceIndent=0
+" augroup MyKrlAu
+"   autocmd FileType krl setlocal softtabstop=3
+"   autocmd FileType krl setlocal shiftwidth=3
+"   autocmd FileType krl setlocal expandtab
+"   autocmd FileType krl setlocal shiftround
+" augroup END
 " let g:krlKeyWord=0
 " let g:krlNoKeyWord=0
 " let g:krlNoPath=0
@@ -943,6 +955,23 @@ augroup MyAutoDate
   autocmd BufRead *daten/scripts/git/knop-01/vim/* call AutoDateOffInVimDev()
 augroup END
 " }}}
+
+" MyCOMMIT_EDITMSG
+augroup MyCOMMIT_EDITMSG
+  au! BufReadPost COMMIT_EDITMSG call PrepareCommitMsg()
+augroup END
+function! PrepareCommitMsg() abort
+  /Changes to be committed
+  exe "normal j"
+  exe "normal V"
+  call search("^#\s*$" , "W")
+  " call comment#Toggle()
+  " exe "normal gc"
+  " exe "normal gc/^#\\s*$/"
+  " exe "normal gg"
+  " exe "normal O"
+endfunction
+
 
 " MyTestFunc: 
 function! MyTestFunc(a) abort " {{{
