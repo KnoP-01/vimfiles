@@ -13,6 +13,8 @@ else
   hi link markdownCode          Statement
 endif
 
+nnoremap <buffer> <F4> :update<Bar>vert term ++close glow -t "%"<CR>
+
 setlocal softtabstop=4
 setlocal expandtab
 setlocal shiftwidth=4

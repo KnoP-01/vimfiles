@@ -8,4 +8,4 @@
     endif
   endfunction " <SID>KrlListDefinition()
 
-  map <leader>f :call <SID>KarelListDefinition()<CR>
+  nnoremap <buffer> <leader>f :call <SID>KarelListDefinition()<CR>
