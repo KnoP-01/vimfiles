@@ -32,7 +32,27 @@ call plug#begin('~/.vim/plugged') " {{{
   " Make sure you use single quotes
   " examples see :he plug-example
 
-  Plug 'vim/killersheep'
+  " My
+  " Git for Windows bringt ein MSYS-Vim mit, das kennt nur /d/...
+  let g:knop_repos = has('win32') ? 'D:/daten/git/knop-01' : '/d/daten/git/knop-01'
+  Plug g:knop_repos .. '/tortus'
+  Plug g:knop_repos .. '/krl-for-vim9'
+  Plug g:knop_repos .. '/rapid-for-vim'
+  Plug g:knop_repos .. '/vim-karel'
+  Plug g:knop_repos .. '/vim-tp'
+  Plug g:knop_repos .. '/kawasaki-as-for-vim'
+  " My forks
+  Plug g:knop_repos .. '/motoman-inform-vim-syntax'
+  Plug g:knop_repos .. '/vim-matrix-screensaver/'
+  Plug g:knop_repos .. '/vimbuddy'
+  " My forks Dr Chip
+  Plug g:knop_repos .. '/DrChipsCecutil'
+  Plug g:knop_repos .. '/DrChipsVis'
+  Plug g:knop_repos .. '/DrChipsAlign'
+  let g:loaded_AlignMapsPlugin=1  " AlignMaps.vim; get rid of maps from AlignMapsPlugin
+  " Align alternative
+  " Plug 'tommcdo/vim-lion'
+  " let g:lion_squeeze_spaces=1 " add 1 space befor and after
 
   " context
   Plug 'wellle/context.vim'
@@ -41,26 +61,6 @@ call plug#begin('~/.vim/plugged') " {{{
   nnoremap <leader>cc :ContextPeek<cr>
   nnoremap <leader>ce :ContextEnable<cr>
   nnoremap <leader>cd :ContextDisable<cr>
-
-  " vim script test framework
-  " Plug 'junegunn/vader.vim'
-
-  Plug 'KnoP-01/tortus'
-  Plug 'KnoP-01/vimbuddy'
-  " Plug 'KnoP-01/vim-tp', { 'branch': 'dev' }
-  Plug 'KnoP-01/vim-karel'
-  Plug 'KnoP-01/DrChipsCecutil'
-  Plug 'KnoP-01/DrChipsAlign'
-  let g:loaded_AlignMapsPlugin=1  " AlignMaps.vim; get rid of maps from AlignMapsPlugin
-  Plug 'KnoP-01/DrChipsVis'
-
-  " Align alternative
-  " Plug 'tommcdo/vim-lion'
-  " let g:lion_squeeze_spaces=1 " add 1 space befor and after
-
-  " motoman plugin"
-  " Plug 'matthijsk/motoman-inform-vim-syntax'
-  Plug 'KnoP-01/motoman-inform-vim-syntax'
 
   " full screen mode for windows
   Plug 'xolox/vim-misc'
@@ -84,10 +84,6 @@ call plug#begin('~/.vim/plugged') " {{{
   let g:qf_loclist_window_bottom = 0
   let g:qf_mapping_ack_style     = 1
 
-  " fun
-  Plug 'uguu-org/vim-matrix-screensaver'
-  " Plug 'KnoP-01/vim-matrix-screensaver'
-
   " fenster anordnen
   Plug 'andymass/vim-tradewinds'
   let g:tradewinds_no_maps = 1 " see <plug>(tradewinds-...
@@ -107,9 +103,6 @@ call plug#begin('~/.vim/plugged') " {{{
   " let g:diminactive_use_colorcolumn = 0 " see also ColorColumn
   " let g:diminactive_use_syntax = 1
 
-  " Plug 'vim-scripts/increment.vim--Avadhanula'
-  Plug 'mMontu/increment.vim--Avadhanula'
-
   " compare character wise with vimdiff
   Plug 'rickhowe/diffchar.vim'
   Plug 'rickhowe/spotdiff.vim'
@@ -126,8 +119,6 @@ call plug#begin('~/.vim/plugged') " {{{
   " " Plug 'suan/vim-instant-markdown', {'for': 'markdown'}
 
   " 
-  Plug 'itchyny/landscape.vim'
-
   " switch between true/false...
   Plug 'AndrewRadev/switch.vim'
   " let g:switch_mapping = 'gs' " this one is default
@@ -137,9 +128,6 @@ call plug#begin('~/.vim/plugged') " {{{
   " nnoremap <silent> <plug>SwitchBwd :SwitchReverse<cr>
   " nmap gs <plug>SwitchFwd
   " nmap ga <plug>SwitchBwd
-
-  " a monochrome colorscheme
-  Plug 'jaredgorski/fogbell.vim'
 
 call plug#end()
 " PlugUpdate
@@ -160,14 +148,14 @@ endif
 filetype plugin indent on           " filetype on after syntax on for krl-for-vim }}}
 
 " Auto Commands:
+" TODO: Entfernen wenn unnoetig! /etc/vimrc (Git for Windows) springt an die letzte Position, bevor &ft gesetzt ist
+autocmd! BufReadPost *
 augroup vimrcEx " {{{
   au!
 
-  " relativenumber and cursorline only in current window
-  autocmd BufEnter,WinEnter *                           setlocal    cursorline
-  autocmd BufLeave,WinLeave *                           setlocal  nocursorline
-  " autocmd BufEnter,WinEnter * if &filetype !=# 'help' | setlocal    relativenumber | endif
-  " autocmd BufLeave,WinLeave * if &filetype !=# 'help' | setlocal  norelativenumber | endif
+  " cursorline only in current window
+  autocmd BufEnter,WinEnter * setlocal   cursorline
+  autocmd BufLeave,WinLeave * setlocal nocursorline
 
   " For all text files set 'textwidth' to 78 characters.
   autocmd FileType text setlocal textwidth=78
@@ -191,7 +179,7 @@ augroup END
 set fileencodings=ucs-bom,utf-8,latin1
 
 " truecolor in terminals which support it. May not work in all cases!
-if has('termguicolors') && $COLORTERM ==# 'truecolor' || has("win32")
+if has('termguicolors') && ($COLORTERM ==# 'truecolor' || has("win32") || has('win32unix'))
   set termguicolors
 endif
 
@@ -212,6 +200,7 @@ command! DiffOrig vert new | set bt=nofile | r ++edit # | 0d_
       \ | diffthis | wincmd p | diffthis
 
 set backup            " write a backup.file~
+set backupskip+=*/.git/* " but not for files in .git-directories
 " set directory-=.      " redirect .swp files to C:\Users\<user>\AppData\Local\Temp
 
 if has("win32")
@@ -373,7 +362,7 @@ augroup myStatusline
   autocmd!
   autocmd BufEnter,WinEnter * :call MyStatusline(1)
   autocmd BufLeave,WinLeave * :call MyStatusline(0)
-  autocmd VimEnter,WinEnter,BufEnter d:/daten/scripts/git/* call StatuslineGitBranch()
+  autocmd VimEnter,WinEnter,BufEnter d:/daten/git/* call StatuslineGitBranch()
 augroup end
 " }}}
 
@@ -421,69 +410,87 @@ augroup END
 " }}}
 
 " Relativenumber:
-if exists("##ModeChanged")  " {{{
+" if exists("##ModeChanged")  " {{{
+"   augroup myRelativeNumber
+"     au!
+"     autocmd ModeChanged *:n   setlocal norelativenumber
+"     autocmd ModeChanged *:[vV]   if &filetype!~'help' | setlocal relativenumber | endif
+"     autocmd ModeChanged *:i   setlocal norelativenumber
+"     " das naechste funktioniert leider nicht.
+"     " autocmd ModeChanged *:no    setlocal relativenumber
+"     " autocmd ModeChanged *:no*   setlocal relativenumber
+"     " autocmd ModeChanged *:o     setlocal relativenumber " operator pending mode scheint nicht zu funktionieren
+"     " autocmd ModeChanged *:o*    setlocal relativenumber " operator pending mode scheint nicht zu funktionieren
+"     " autocmd ModeChanged *:*o*   setlocal relativenumber
+"     " autocmd ModeChanged *:R   setlocal norelativenumber " unnoetig
+"     " autocmd ModeChanged *:c   setlocal norelativenumber " functioniert nicht
+"     " autocmd ModeChanged *:tl  setlocal norelativenumber " keine Ahnung, benutz ich zZt nicht
+"     " beim umschalten in v, V oder ^V triggert CursorMoved wenn der Cursor auf einer Fold-Zeile ist, daher das if mode...
+"     " autocmd CursorMoved *     if mode()!~'[vV]' | setlocal norelativenumber | endif
+"   augroup END
+"   " command line mode
+"   nnoremap :  :setlocal relativenumber<cr>:
+"   " map operators to set relativenumber
+"   " function! <SID>My_cRelNum(a) abort
+"   "   if v:count > 0
+"   "     call feedkeys( v:count . a:a,'n')
+"   "     return
+"   "   endif
+"   "   setlocal relativenumber
+"   "   call feedkeys(a:a,'n')
+"   " endfunction
+"   " nnoremap c  :<c-u>call <SID>My_cRelNum('c')<cr>
+"   " nnoremap d  :<c-u>call <SID>My_cRelNum('d')<cr>
+"   " nnoremap y  :<c-u>call <SID>My_cRelNum('y')<cr>
+"   " nnoremap g~ :<c-u>call <SID>My_cRelNum('g~')<cr>
+"   " nnoremap gu :<c-u>call <SID>My_cRelNum('gu')<cr>
+"   " nnoremap gU :<c-u>call <SID>My_cRelNum('gU')<cr>
+"   " nnoremap !  :<c-u>call <SID>My_cRelNum('!')<cr>
+"   " nnoremap =  :<c-u>call <SID>My_cRelNum('=')<cr>
+"   " nnoremap gq :<c-u>call <SID>My_cRelNum('gq')<cr>
+"   " nnoremap gw :<c-u>call <SID>My_cRelNum('gw')<cr>
+"   " nnoremap g? :<c-u>call <SID>My_cRelNum('g?')<cr>
+"   " nnoremap >  :<c-u>call <SID>My_cRelNum('>')<cr>
+"   " nnoremap <  :<c-u>call <SID>My_cRelNum('<')<cr>
+"   " nnoremap zf :<c-u>call <SID>My_cRelNum('zf')<cr>
+"   " nnoremap g@ :<c-u>call <SID>My_cRelNum('g@')<cr>
+"   " " commentary operator
+"   " nmap gc :setlocal relativenumber<cr><Plug>Commentary
+"   " xmap gc  <Plug>Commentary
+"   " omap gc  <Plug>Commentary
+"   " nmap gcc <Plug>CommentaryLine
+"   " nmap gcu <Plug>Commentary<Plug>Commentary
+" endif
+" " }}}
+if exists('##ModeChanged') && exists('##SafeState')  " {{{
   augroup myRelativeNumber
     au!
-    autocmd ModeChanged *:n   setlocal norelativenumber
-    autocmd ModeChanged *:[vV]   if &filetype!~'help' | setlocal relativenumber | endif
-    autocmd ModeChanged *:i   setlocal norelativenumber
-    " das naechste funktioniert leider nicht.
-    " autocmd ModeChanged *:no    setlocal relativenumber
-    " autocmd ModeChanged *:no*   setlocal relativenumber
-    " autocmd ModeChanged *:o     setlocal relativenumber " operator pending mode scheint nicht zu funktionieren
-    " autocmd ModeChanged *:o*    setlocal relativenumber " operator pending mode scheint nicht zu funktionieren
-    " autocmd ModeChanged *:*o*   setlocal relativenumber
-    " autocmd ModeChanged *:R   setlocal norelativenumber " unnoetig
-    " autocmd ModeChanged *:c   setlocal norelativenumber " functioniert nicht
-    " autocmd ModeChanged *:tl  setlocal norelativenumber " keine Ahnung, benutz ich zZt nicht
-    " beim umschalten in v, V oder ^V triggert CursorMoved wenn der Cursor auf einer Fold-Zeile ist, daher das if mode...
-    " autocmd CursorMoved *     if mode()!~'[vV]' | setlocal norelativenumber | endif
+    " redraw ist noetig: Vim zeichnet nicht neu, solange ein Operator wartet
+    autocmd ModeChanged *:no*       if &number | setlocal relativenumber | redraw | endif
+    autocmd ModeChanged *:[vV]*   if &number | setlocal relativenumber | endif
+    autocmd CmdlineEnter :          if &number | setlocal relativenumber | redraw | endif
+    " SafeState: Kommando fertig oder abgebrochen, nichts wartet mehr
+    autocmd SafeState *             if &relativenumber && mode() =~# '^[ni]' | setlocal norelativenumber | endif
+    autocmd WinLeave *              if &relativenumber | setlocal norelativenumber | endif
   augroup END
-  " command line mode
-  nnoremap :  :setlocal relativenumber<cr>:
-  " map operators to set relativenumber
-  " function! <SID>My_cRelNum(a) abort
-  "   if v:count > 0
-  "     call feedkeys( v:count . a:a,'n')
-  "     return
-  "   endif
-  "   setlocal relativenumber
-  "   call feedkeys(a:a,'n')
-  " endfunction
-  " nnoremap c  :<c-u>call <SID>My_cRelNum('c')<cr>
-  " nnoremap d  :<c-u>call <SID>My_cRelNum('d')<cr>
-  " nnoremap y  :<c-u>call <SID>My_cRelNum('y')<cr>
-  " nnoremap g~ :<c-u>call <SID>My_cRelNum('g~')<cr>
-  " nnoremap gu :<c-u>call <SID>My_cRelNum('gu')<cr>
-  " nnoremap gU :<c-u>call <SID>My_cRelNum('gU')<cr>
-  " nnoremap !  :<c-u>call <SID>My_cRelNum('!')<cr>
-  " nnoremap =  :<c-u>call <SID>My_cRelNum('=')<cr>
-  " nnoremap gq :<c-u>call <SID>My_cRelNum('gq')<cr>
-  " nnoremap gw :<c-u>call <SID>My_cRelNum('gw')<cr>
-  " nnoremap g? :<c-u>call <SID>My_cRelNum('g?')<cr>
-  " nnoremap >  :<c-u>call <SID>My_cRelNum('>')<cr>
-  " nnoremap <  :<c-u>call <SID>My_cRelNum('<')<cr>
-  " nnoremap zf :<c-u>call <SID>My_cRelNum('zf')<cr>
-  " nnoremap g@ :<c-u>call <SID>My_cRelNum('g@')<cr>
-  " " commentary operator
-  " nmap gc :setlocal relativenumber<cr><Plug>Commentary
-  " xmap gc  <Plug>Commentary
-  " omap gc  <Plug>Commentary
-  " nmap gcc <Plug>CommentaryLine
-  " nmap gcu <Plug>Commentary<Plug>Commentary
-endif
-" }}}
+  " schon bei der ersten Ziffer eines Counts umschalten (5j, 12dd)
+  function! s:CountRelNum(digit) abort
+    if &number && !&relativenumber
+      setlocal relativenumber
+      redraw
+    endif
+    return a:digit
+  endfunction
+  for s:digit in range(1, 9)
+    execute 'nnoremap <expr>' s:digit '<SID>CountRelNum('.s:digit.')'
+  endfor
+  unlet s:digit
+endif " }}}
 
 " Uniq:
 command! -range Uniq <line1>,<line2>s/\v^(.*)\n\zs(\1\n)+//
 
 " Mappings:
-" Mouse Wheel: {{{
-nnoremap <ScrollWheelUp>      5<C-Y>
-nnoremap <ScrollWheelDown>    5<C-E>
-nnoremap <S-ScrollWheelUp>    <C-Y>
-nnoremap <S-ScrollWheelDown>  <C-E>
-" }}}
 " F Key Mappings: {{{
 " get rid of trailing white spaces and tabs; use two spaces instead of tab
 nnoremap <F5> :silent! %s/\s\+$//<CR>:silent! %s/\t/  /g<CR>``
@@ -601,6 +608,9 @@ xnoremap s<bar>   :<c-u>call <SID>MySurround("<bar><bar>")<cr>
 xnoremap s<space> :<c-u>call <SID>MySurround("<space><space>")<cr>
 " }}}
 " Other Mappings: {{{
+" :W happens too often, so now it does the right thing
+command W w
+
 " don't break undo and repeat with left/right arrow in insert mode
 inoremap <left> <c-g>U<left>
 inoremap <right> <c-g>U<right>
@@ -641,9 +651,6 @@ xnoremap # y?\V<C-R>=substitute(escape(@@,"?\\"),"\n","\\\\n","ge")<CR><CR>
 " automagically generate vimgrep line on ; in visual mode
 xnoremap <A-;> y:<C-U>vimgrep /\V<c-r>=escape(@@,"/\\")<CR>/j <C-R>=join(split(&path, ","), "/* ")<CR>/*
 xnoremap ; :<C-U>vimgrep /\c\v<<c-r><c-w>>/j <C-R>=join(split(&path, ","), "/* ")<CR>/*
-
-" Increment visualy selected numbers; see :he increment
-xnoremap <c-a> :IncN<CR>
 
 " move around windows
 " nnoremap <silent> <A-h> <C-W>h
@@ -748,7 +755,7 @@ let g:rapidNewStyleIndent=1
 " let g:rapidCommentIndent=0
 " let g:rapidCommentTextObject=0
 " let g:rapidFormatComments=1
-" let g:rapidAutoComment=0
+let g:rapidAutoComment=0
 " let g:rapidAutoCorrCfgLineEnd=0
 " let g:rapidMoveAroundKeyMap=2
 " let g:rapidGoDefinitionKeyMap=1
@@ -756,7 +763,7 @@ let g:rapidNewStyleIndent=1
 " let g:rapidListUsageKeyMap=1
 " let g:rapidConcealStructsKeyMap=1 " deprecated
 " let g:rapidConcealStructKeyMap=1
-let g:rapidConcealStructs=0
+" let g:rapidConcealStructs=0
 " let g:rapidAutoFormKeyMap=1
 " let g:rapidCompleteStd = 0
 " let g:rapidCompleteCustom = [
@@ -774,7 +781,7 @@ let g:rapidConcealStructs=0
 "       \'TASK1/PROGMOD/Gestell_DATEN.mod',
 "       \'TASK1/SYSMOD/mvBefehle.sys',
 "       \'TASK1/SYSMOD/Befehle.sys']
-" let g:rapidPathToBodyFiles='d:\daten\scripts\vim_resource\rapid_resource\'
+" let g:rapidPathToBodyFiles='d:\daten\vim_resource\rapid_resource\'
 let g:rapidPathToBodyFiles='~/.vim/_rapid_resources/'
 " let g:rapidNoHighLink=1
 " let g:rapidShowError=0
@@ -850,81 +857,7 @@ let g:krlFoldLevel=2
 
 " Colorscheme:
 " colorscheme: {{{
-
-" let g:rapidGroupName=0
-" let g:krlGroupName=0
-
-" colorscheme anokha
-" hi ColorColumn ctermbg=0 guibg=#001010
-" hi NonText     guifg=#336633   guibg=#003333   gui=NONE
-
-" colorscheme ayu
-
-" colorscheme desert-night
-
-" colorscheme despacio
-
-" colorscheme fahrenheit
-
-" colorscheme falcon
-
-" colorscheme flatlandia
-
-" colorscheme flattened_dark          "  ***
-
-" colorscheme frictionless
-
-" colorscheme goodwolf                "  ***
-
-" colorscheme hybrid
-
-" colorscheme lizard
-
-" colorscheme mustang
-" hi ColorColumn ctermbg=0 guibg=#101010
-
-" colorscheme nordisk
-
-" colorscheme PerfectDark
-" hi ColorColumn ctermbg=0 guibg=#404040
-" highlight Folded guifg=#999999 guibg=#222222 gui=NONE 
-
-" colorscheme petrel
-" hi  ColorColumn   ctermbg=0  guibg=#3d454b  gui=NONE
-" hi  NonText       cterm=NONE ctermfg=11  guibg=#3d454b   guifg=#6d767d  gui=NONE
-
-" colorscheme quantum
-
-" colorscheme robotstudio
-
-" colorscheme scheakur
-
-" let g:solarized_style    = "dark"
-" let g:solarized_contrast = "high"
-" let g:solarized_italic   = 0
-" let g:solarized_bold     = 0
-" colorscheme solarized               "  ***
-
-" colorscheme solarized8_dark_high    "  ***
-
-" colorscheme sorcerer
-
-" colorscheme stormpetrel
-
-" colorscheme tortus
-
-colorscheme tortusless              "  ***
-" highlight Typedef           guibg=black         guifg=lightmagenta       gui=NONE
-
-" colorscheme fogbell " very nice monochrome colorscheme!"
-"
-" colorscheme murphy
-
-" colorscheme true-monochrome         "  ***
-" hi ColorColumn ctermbg=0 guibg=#1c1c1c
-
-" colorscheme zazen                   "  ***
-
+colorscheme tortusless
 " }}}
 
 " Other Plugin Settings:
@@ -952,26 +885,9 @@ endfunc
 augroup MyAutoDate
   au!
   " don't auto date in my vim contributions
-  autocmd BufRead *daten/scripts/git/knop-01/vim/* call AutoDateOffInVimDev()
+  autocmd BufRead *daten/git/knop-01/vim/* call AutoDateOffInVimDev()
 augroup END
 " }}}
-
-" MyCOMMIT_EDITMSG
-augroup MyCOMMIT_EDITMSG
-  au! BufReadPost COMMIT_EDITMSG call PrepareCommitMsg()
-augroup END
-function! PrepareCommitMsg() abort
-  /Changes to be committed
-  exe "normal j"
-  exe "normal V"
-  call search("^#\s*$" , "W")
-  " call comment#Toggle()
-  " exe "normal gc"
-  " exe "normal gc/^#\\s*$/"
-  " exe "normal gg"
-  " exe "normal O"
-endfunction
-
 
 " MyTestFunc: 
 function! MyTestFunc(a) abort " {{{

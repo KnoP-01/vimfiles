@@ -1,3 +1,9 @@
+Ctrl + h - delete the character before the cursor during insert mode
+Ctrl + w - delete word before the cursor during insert mode
+Ctrl + j - add a line break at the cursor position during insert mode
+Ctrl + t - indent (move right) line one shiftwidth during insert mode
+Ctrl + d - de-indent (move left) line one shiftwidth during insert mode 
+
 :%s/pattern/\=add(1, submatch(0))/g
 * `:DiffOrig` := diff current changes with last write
 * `%normal` := issue a normal mode command on all lines in a buffer.

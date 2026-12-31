@@ -1,8 +1,8 @@
 " ABB Safety XML
 " Language: XML
-" Maintainer: Patrick Knosowski <knosowski@graeff.de>
+" Maintainer: Patrick Knosowski <knosowski@graeffrobotics.de>
 " Version: 0.0.1
-" Last Change: 2016 Oct 31
+" Last Change: 31. Dec 2026
 " Credits:
 "
 

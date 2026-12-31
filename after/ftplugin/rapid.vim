@@ -9,7 +9,7 @@ nmap <leader>gs :set hidden<cr>*N<leader>u:cdo s///g<left><left>
 " Das folgende ist die cmd.exe version
 if has("win32")
   let g:rapidPathToSumatraPDF='c:\apps\SumatraPDF\SumatraPDF.exe'
-  let g:rapidPathToRefGuide='d:\daten\doku\abb\RefGuide_RW6.14-RW6.16\3HAC050917_RAPID_Inst_Func_Dat_RW6.16-en.pdf'
+  let g:rapidPathToRefGuide='d:\daten\doku\abb\RefGuide_RW8\3HAC098387_TRM_RAPID_RW_8-en.pdf'
   nnoremap <buffer> <silent> K :let rapidCmd=
         \"! start " .
         \g:rapidPathToSumatraPDF .
@@ -37,8 +37,8 @@ endif
 " endif
 
 " indention settings
-setlocal softtabstop=4
-setlocal shiftwidth=4
+setlocal softtabstop=2
+setlocal shiftwidth=2
 setlocal expandtab
 setlocal shiftround
 
